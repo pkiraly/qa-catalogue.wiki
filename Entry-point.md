@@ -3,6 +3,6 @@ The entry points of the application are the classes in the `de.gwdg.metadataqa.m
 * `beforeIteration()`: calls it before the start of the iteration. Good for preparation steps, such as initializing things
 fileOpened(Path path): a file is opened
 * `processRecord(Record marc4jRecord, int recordNumber)`: a record is read. Here the record is in a low levele, semanticness-less "Record" class (mart of the external marc4j library), which contains the basic structure. You do not have to add any code here
-* `processRecord(BibliographicRecord marcRecord, int recordNumber)`: a record is read. Here the record is a BibliographicRecord class, which is our main class. You have to implement this method.
+* `processRecord(BibliographicRecord bibliographicRecord, int recordNumber)`: a record is read. Here the record is a BibliographicRecord class, which is our main class. You have to implement this method.
 * `fileProcessed()`: we get to the end of a file, no more record in the file
 * `afterIteration(int numberOfprocessedRecords)`: the iteration is finished, no more files to process. You can print out all collected information, close open resources (if any) etc.
