@@ -38,3 +38,14 @@ Important: `--mask "*.xml"` is a file mask. If you have a thousand files, all wi
 ```
 docker container exec -ti metadata-qa-marc ./metadata-qa.sh --params "--marcxml --fixAlma" --mask "BIB01.xml" --catalogue gent all
 ```
+
+To check if the process is still running:
+
+```
+docker container exec -it metadata-qa-marc ps -aux
+```
+It will return a number of lines, one of them is the following:
+```
+root         131  0.0  0.0   4352  3248 pts/0    Ss+  13:15   0:00 /bin/bash ./metadata-qa.sh --params --marcxml --fixAlma --mask *.xml --catalogue gent all
+```
+where the parameters after `./metadata-qa.sh` reflects the values you gave.
