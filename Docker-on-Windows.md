@@ -1,6 +1,6 @@
 In Windows the docker setup is a bit different than in linux. The biggest problem is that I/O operations between the host and the container file systems are quite slow, and QA catalogue constantly reads from, and frequently writes to files, which makes a simple mount slow. It also improves the speed if you use a virtual Ubuntu within Windows, and run commands within this environment.
 
-## Setup virtual linux
+## Setup virtual linux (optional)
 
 1. Open command line or PowerShell and enter:
 
@@ -10,14 +10,14 @@ wsl --set-default-version 2
 wsl --set-default ubuntu
 ```
 
-In Docker Desktop to to Settings > Resources > WSL Integration and enable integration with Ubuntu.
+2. In Docker Desktop to to Settings > Resources > WSL Integration and enable integration with Ubuntu.
+
+3. in Windows search enter Ubuntu and click on the icon, or in PowerShell ente
 
 More documentation:
 * [WSL Installation](https://learn.microsoft.com/en-us/windows/wsl/install)
 * [Get started with Docker remote containers on WSL 2](https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-containers)
 * [Docker Desktop WSL 2 backend](https://docs.docker.com/desktop/windows/wsl/)
-
-3. in Windows search enter Ubuntu and click on the icon, or in PowerShell ente
 
 ## Mount and copy data
 
@@ -54,10 +54,12 @@ docker exec -it bc0388a936c4 ls -la /opt/metadata-qa-marc/marc
 
 If the list will contain the files in your host's `data` directory, then you can move on to the analysis phase.
 
-5. run analysis:
+## run the analysis
+
+1. If you run it from Windows command line or PowerShell, you can not use the linux's `\` at the end of a line which tells the shell that the next line belongs to this command. Instead, you should put all the arguments into a single line:
 
 ```
-docker container exec -ti metadata-qa-marc ./metadata-qa.sh --params "--marcxml --fixAlma" --mask "*.xml" --catalogue gent all
+docker container exec -ti metadata-qa-marc ./metadata-qa.sh --params "--marcxml --fixAlma --emptyLargeCollectors" --mask "*.xml" --catalogue gent all
 ```
 
 Important: `--mask "*.xml"` is a file mask. If you have a thousand files, all will be analysed. You might want to start with a single or a small number of files to make sure that everything is working:
@@ -66,7 +68,9 @@ Important: `--mask "*.xml"` is a file mask. If you have a thousand files, all wi
 docker container exec -ti metadata-qa-marc ./metadata-qa.sh --params "--marcxml --fixAlma" --mask "BIB01.xml" --catalogue gent all
 ```
 
-To check if the process is still running:
+2. To check if the process is still running:
+
+This is not different in Windows and linux: 
 
 ```
 docker container exec -it metadata-qa-marc ps -aux
