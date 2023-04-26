@@ -1,4 +1,25 @@
-In Windows the docker setup is a bit different than in linux
+In Windows the docker setup is a bit different than in linux. The biggest problem is that I/O operations between the host and the container file systems are quite slow, and QA catalogue constantly reads from, and frequently writes to files, which makes a simple mount slow. It also improves the speed if you use a virtual Ubuntu within Windows, and run commands within this environment.
+
+## Setup virtual linux
+
+1. Open command line or PowerShell and enter:
+
+```
+wsl --install -d Ubuntu
+wsl --set-default-version 2
+wsl --set-default ubuntu
+```
+
+In Docker Desktop to to Settings > Resources > WSL Integration and enable integration with Ubuntu.
+
+More documentation:
+* [WSL Installation](https://learn.microsoft.com/en-us/windows/wsl/install)
+* [Get started with Docker remote containers on WSL 2](https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-containers)
+* [Docker Desktop WSL 2 backend](https://docs.docker.com/desktop/windows/wsl/)
+
+3. in Windows search enter Ubuntu and click on the icon, or in PowerShell ente
+
+## Mount and copy data
 
 Suppose you have the MARC/PICA files in a subdirectory of the current directory called `data`. Most importantly, Windows use `%cd%` to refer to the current director.
 
@@ -8,7 +29,7 @@ Steps:
 2. recreate the container with
 
 ```
-docker run -d -v %cd%\data:/opt/metadata-qa-marc/marc -p 8983:8983 -p 80:80 --name metadata-qa-marc pkiraly/metadata-qa-marc:0.6.0
+docker run -d -v %cd%\data:/opt/metadata-qa-marc/mount -p 8983:8983 -p 80:80 --name metadata-qa-marc pkiraly/metadata-qa-marc:0.6.0
 ```
 
 3. find the container identifier
@@ -17,9 +38,15 @@ docker run -d -v %cd%\data:/opt/metadata-qa-marc/marc -p 8983:8983 -p 80:80 --na
 docker ps -aqf "name=metadata-qa-marc"
 ```
 
-it will give you a string such as `bc0388a936c4`. You should use this in the following command
+it will give you a string such as `bc0388a936c4`. You should use the actual value you receive in the following command
 
-4. list the mapped directory within the container, but please replace `bc0388a936c4` with the string you just get:
+4. copy your files from the host's just mounted `mounted` directory to the `marc` directory (`/opt/metadata-qa-marc/marc`) of the container.
+
+```
+docker exec -it bc0388a936c4 cp mounted/[your file(s)] marc
+```
+
+Check the `marc` directory within the container:
 
 ```
 docker exec -it bc0388a936c4 ls -la /opt/metadata-qa-marc/marc
