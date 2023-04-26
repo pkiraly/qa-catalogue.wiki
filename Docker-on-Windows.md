@@ -23,6 +23,7 @@ You can find more details and troubleshooting in the following documentation pag
 * [WSL Installation](https://learn.microsoft.com/en-us/windows/wsl/install)
 * [Get started with Docker remote containers on WSL 2](https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-containers)
 * [Docker Desktop WSL 2 backend](https://docs.docker.com/desktop/windows/wsl/)
+* [Install and run Docker natively on Windows 10 Home](https://www.padok.fr/en/blog/docker-windows-10)
 
 ## Mount and copy data
 
