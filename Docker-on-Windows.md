@@ -10,16 +10,23 @@ wsl --set-default-version 2
 wsl --set-default ubuntu
 ```
 
-2. In Docker Desktop to to Settings > Resources > WSL Integration and enable integration with Ubuntu.
+2. In Docker Desktop to to Settings > Resources > WSL Integration and enable integration with Ubuntu, then restart Docker Desktop.
 
-3. in Windows search enter Ubuntu and click on the icon, or in PowerShell ente
+3. in Windows search enter `Ubuntu` and click on the Ubuntu icon, or in command line/PowerShell enter
 
-More documentation:
+```
+ubuntu
+```
+When you enter this virtual Ubuntu the first time, you should give a user name (which might be the same or different as your Windows user name), and a password.
+
+You can find more details and troubleshooting in the following documentation pages:
 * [WSL Installation](https://learn.microsoft.com/en-us/windows/wsl/install)
 * [Get started with Docker remote containers on WSL 2](https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-containers)
 * [Docker Desktop WSL 2 backend](https://docs.docker.com/desktop/windows/wsl/)
 
 ## Mount and copy data
+
+As mentioned before the bottleneck in Windows is the slowness of I/O operations, so we should have an extra step. After we mount the data, we should copy it to the `marc` directory, which is not mounted, so the I/O operations are much faster on it.
 
 Suppose you have the MARC/PICA files in a subdirectory of the current directory called `data`. Most importantly, Windows use `%cd%` to refer to the current director.
 
@@ -28,8 +35,16 @@ Steps:
 1. remove the existing container (if exists)
 2. recreate the container with
 
+a. If you are in Windows command line or PowerShell:
+
 ```
 docker run -d -v %cd%\data:/opt/metadata-qa-marc/mount -p 8983:8983 -p 80:80 --name metadata-qa-marc pkiraly/metadata-qa-marc:0.6.0
+```
+
+b. If you are in the virtual Ubuntu:
+
+```
+docker run -d -v $(pwd)/data:/opt/metadata-qa-marc/mount -p 8983:8983 -p 80:80 --name metadata-qa-marc pkiraly/metadata-qa-marc:0.6.0
 ```
 
 3. find the container identifier
@@ -53,6 +68,8 @@ docker exec -it bc0388a936c4 ls -la /opt/metadata-qa-marc/marc
 ```
 
 If the list will contain the files in your host's `data` directory, then you can move on to the analysis phase.
+
+Now your files are in a fast disk location, so you can start the launching the data analysis.
 
 ## run the analysis
 
