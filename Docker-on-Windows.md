@@ -39,13 +39,13 @@ Steps:
 a. If you are in Windows command line or PowerShell:
 
 ```
-docker run -d -v %cd%\data:/opt/metadata-qa-marc/mount -p 8983:8983 -p 80:80 --name metadata-qa-marc pkiraly/metadata-qa-marc:0.6.0
+docker run -d -v %cd%\data:/opt/metadata-qa-marc/mounted -p 8983:8983 -p 80:80 --name metadata-qa-marc pkiraly/metadata-qa-marc:0.6.0
 ```
 
 b. If you are in the virtual Ubuntu:
 
 ```
-docker run -d -v $(pwd)/data:/opt/metadata-qa-marc/mount -p 8983:8983 -p 80:80 --name metadata-qa-marc pkiraly/metadata-qa-marc:0.6.0
+docker run -d -v $(pwd)/data:/opt/metadata-qa-marc/mounted -p 8983:8983 -p 80:80 --name metadata-qa-marc pkiraly/metadata-qa-marc:0.6.0
 ```
 
 3. find the container identifier
