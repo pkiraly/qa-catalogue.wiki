@@ -1,5 +1,9 @@
 Once you have a running instance named `metadata-qa-marc`...
 
+The root directory of QA catalogue backend is `/opt/qa-catalogue/`.
+
+The root directory of QA catalogue frontend is `/var/www/html/qa-catalogue/`.
+
 enter the shell
 ```bash
 docker container exec -ti metadata-qa-marc /bin/bash
