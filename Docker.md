@@ -18,8 +18,11 @@ cd qa-catalogue-main
   b. downloading only the necessary files
 ```
 wget https://raw.githubusercontent.com/pkiraly/qa-catalogue/main/docker-compose.yml
+mkdir docker
+cd docker
 wget https://raw.githubusercontent.com/pkiraly/qa-catalogue/main/docker/qa-catalogue
 chmod +x qa-catalogue
+cd ..
 ```
 
 ## Installation
@@ -76,8 +79,22 @@ Check the documentation of [configuration parameters](https://github.com/pkiraly
 
 The properties of the library are: `label`, `url`, `schema`, `language`and `linkTemplate`. The rest configure the behaviour of the application.
 
+The `INPUT` variable stores the directory where the bibliographic files take place. It should be inside your current directory, but it might be a linked directory. The default value is `./input`. In the following we suppose that you have a file `./input/rug01.backup.gz`, that contains bibliographic records in a gzipped alephseq format, and it has some MARC data elements defined locally in Gent university library.
+
 At the end of the process we will have the image and a running container. You can check these with `docker images -a` and `docker ps -a` commands.
 
 # Running analyses
 
-Once we have the running container, we can run the analyses
+Once we have the running container, we can run the analyses.
+
+```
+./docker/qa-catalogue \
+  --params "--marcVersion GENT --alephseq" \
+  --input-dir "" \
+  --mask "rug01.backup.gz" \
+  --catalogue gent \
+  completeness
+```
+It runs the completeness analyses of our input file. The `--params` contains the catalogue specific parameters, here we have two: `marcVersion` specifies the locally defined data elements, and `alephseq` specifies a specific serialization format. `input-dir` tells that there is no extra subdirectory within the host's (the local machine) `input` directory (that is mapped to `/opt/qa-catalogue/marc/` within the container). `mask` is a file name pattern, if we have multiple files we can use Linux substitution characters such as `*`, `.`. The last part `completeness` is the name of the analysis to run.
+
+
