@@ -3,6 +3,7 @@
 ## Prerequisites
 1. You should have Docker Engine installed. If you don't have it, check its installation guide at https://docs.docker.com/engine/install/.
 2. You should have the `docker-compose.yml` and `qa-catalogue` files. You can have those with cloning the whole git project, or downloading the necessary files.
+
   a. cloning the repository
 ```
 git clone https://github.com/pkiraly/qa-catalogue.git
