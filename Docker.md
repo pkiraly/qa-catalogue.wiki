@@ -77,6 +77,6 @@ The properties of the library are: `label`, `url`, `schema`, `language`and `link
 
 At the end of the process we will have the image and a running container. You can check these with `docker images -a` and `docker ps -a` commands.
 
-## Running analyses
+# Running analyses
 
 Once we have the running container, we can run the analyses
