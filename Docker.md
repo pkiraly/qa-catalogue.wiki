@@ -25,15 +25,6 @@ chmod +x qa-catalogue
 cd ..
 ```
 
-## Update
-
-Stop the Docker container and download the most current image with `docker pull`, e.g.
-
-
-```
-docker pull ghcr.io/pkiraly/qa-catalogue:main 
-```
-
 ## Installation
 
 In docker there are two main concepts: `image` is a packaged version of the application (think of it as an installation package), `container` is an instance of the executable application. QA catalogue's container contains a full Ubuntu operating system, and all components the application needs: Java, PHP, R, Apache web server, Apache Solr, SQLite, the application itself and default configuration.
@@ -95,7 +86,7 @@ The `INPUT` variable stores the directory where the bibliographic files take pla
 
 At the end of the process we will have the image and a running container. You can check these with `docker images -a` and `docker ps -a` commands.
 
-# Updates
+## Updates
 
 Stop the running container and update the image, e.g.
 
