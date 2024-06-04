@@ -1,10 +1,13 @@
 # Install the application
 
 ## Prerequisites
-1. You should have Docker Engine installed. If you don't have it, check its installation guide at https://docs.docker.com/engine/install/.
-2. You should have the `docker-compose.yml` and `qa-catalogue` files. You can have those with cloning the whole git project, or downloading the necessary files.
 
-  a. cloning the repository
+You need Docker Engine installed. If you don't have it, check its installation guide at https://docs.docker.com/engine/install/.
+
+You should then have the `docker-compose.yml` and `qa-catalogue` files. You can get those:
+
+**Either: via cloning the repository:**
+
 ```
 git clone https://github.com/pkiraly/qa-catalogue.git
 cd qa-catalogue
@@ -15,7 +18,9 @@ wget https://github.com/pkiraly/qa-catalogue/archive/refs/heads/main.zip
 unzip main
 cd qa-catalogue-main
 ```
-  b. downloading only the necessary files
+
+**Or: by downloading only the necessary files:**
+
 ```
 wget https://raw.githubusercontent.com/pkiraly/qa-catalogue/main/docker-compose.yml
 mkdir docker
@@ -85,6 +90,10 @@ The properties of the library are: `label`, `url`, `schema`, `language`and `link
 The `INPUT` variable stores the directory where the bibliographic files take place. It should be inside your current directory, but it might be a linked directory. The default value is `./input`. In the following we suppose that you have a file `./input/rug01.backup.gz`, that contains bibliographic records in a gzipped alephseq format, and it has some MARC data elements defined locally in Gent university library.
 
 At the end of the process we will have the image and a running container. You can check these with `docker images -a` and `docker ps -a` commands.
+
+## Show results
+
+You can reach the web interface ([qa-catalogue-web]) at <http://localhost:80/> (or at another port as configured with environment variable `WEBPORT`).
 
 ## Updates
 
