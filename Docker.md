@@ -73,7 +73,7 @@ docker compose up -d
 
 It is also possible to explicitly reference a `.env` file with option `--env-file`.
 
-The `WEBCONFIG` variable contains a name of a directory, which contains a `configuration.cnf` file, that will be used by the web application (see [its documentation](https://github.com/pkiraly/qa-catalogue-web?tab=readme-ov-file#configuration)).
+The `WEBCONFIG` variable contains a name of a directory, which contains a `configuration.cnf` file, that will be used by the web application.
 
 A sample `web-config/configuration.cnf` file:
 ```
