@@ -100,3 +100,7 @@ update remote feature branch at https://github.com/YOUR_NAME/qa-catalogue
 ```
 git push
 ```
+
+## Working on the documentation
+
+The documentation is build with quarto. It is published at https://pkiraly.github.io/qa-catalogue/ with every change on the `main` branch and on the `docs` branch.
