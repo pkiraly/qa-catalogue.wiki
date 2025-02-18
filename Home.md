@@ -1,6 +1,1 @@
-* [Use with Docker](Docker)
-  * [Docker commands](Docker-commands)
-  * [Docker on Windows](Docker-on-Windows)
-* [Contribution guide](Contribution-guide)
-* [Entry point for developers](Entry-point)
-* [Self descriptive MARC21 codes](Self-descriptive-MARC21-codes)
+See <https://pkiraly.github.io/qa-catalogue/>
