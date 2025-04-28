@@ -122,4 +122,8 @@ The script uses a single docker variable: `CONTAINER`. If you set it for the fir
 
 The command runs the completeness analyses of our input file. The `--params` contains the catalogue specific parameters, here we have two: `marcVersion` specifies the locally defined data elements, and `alephseq` specifies a specific serialization format. `input-dir` tells that there is no extra subdirectory within the host's (the local machine) `input` directory (that is mapped to `/opt/qa-catalogue/marc/` within the container). `mask` is a file name pattern, if we have multiple files we can use Linux substitution characters such as `*`, `.`. The last part `completeness` is the name of the analysis to run.
 
-
+## Build without composer
+```
+docker build --file Dockerfile-slim --tag pkiraly/qa-catalogue-slim:test .
+docker run -d --name qa-catalogue-slim qa-catalogue-slim:test
+```
