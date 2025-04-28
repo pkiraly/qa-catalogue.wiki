@@ -125,5 +125,5 @@ The command runs the completeness analyses of our input file. The `--params` con
 ## Build without composer
 ```
 docker build --file Dockerfile-slim --tag pkiraly/qa-catalogue-slim:test .
-docker run -d --name qa-catalogue-slim qa-catalogue-slim:test
+docker run -d --name qa-catalogue-slim pkiraly/qa-catalogue-slim:test
 ```
