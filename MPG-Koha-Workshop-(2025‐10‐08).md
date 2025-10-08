@@ -22,8 +22,10 @@ run the analyses (adjust the parameters according to the files)
 ```bash
 ./docker/qa-catalogue --params "--marcxml" --mask "koha.xml" all
 ```
+You can find the description of the options in QA Catalogue [documentation](https://pkiraly.github.io/qa-catalogue/usage.html).
 
-Open the result in a browser: http://localhost:90
+
+Once it is done, the generated interactive report is available in the following URL: http://localhost:90. (Note: you can change the default port with WEB_PORT variable when you launch the Docker container.)
 
 Shut down Docker containers
 ```bash
@@ -62,7 +64,7 @@ Before launching Docker with `./service.sh up` you can customize the containers 
 
 ### Customizing the web interface
 
-The `web-config/configuration.cnf` file contains settings for the web interface. You can find the documentation of the configuration [here](https://github.com/pkiraly/qa-catalogue-web#configuration)
+The `web-config/configuration.cnf` file contains settings for the web interface. You can find the documentation of the configuration [here](https://github.com/pkiraly/qa-catalogue-web#configuration). Feel free to adjust according to your catalogue.
 
 The content of the file after the installation looks like this:
 ```
