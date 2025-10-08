@@ -1,22 +1,25 @@
 This is a quick start guide for the participant of the Göttingen Koha event of the libraries belong to Max Planck Gesellschaft.
 
-create an empty directory
+To start QA Catalogue in your machine with Docker containers, please follow the steps.
+
+1. create an empty directory
 ```bash
 mkdir -p ~/temp/qa-catalogue-test
 cd ~/temp/qa-catalogue-test
 ```
 
-install necessary files
+2. install the necessary files
 ```bash
 curl -fsSL https://raw.githubusercontent.com/pkiraly/qa-catalogue/main/scripts/install/install.sh | sh
 ```
 
-copy bibliographic files to the input directory
+3. copy bibliographic files to the input directory
 ```bash
 cp /path/to/koha.xml input
 ```
+In this example I used a MARCXML file, but you can use any supported formats (see the `--format` parameter in [documentation](https://pkiraly.github.io/qa-catalogue/usage.html)).
 
-download Docker images and launch containers
+4. download Docker images and launch containers
 ```bash
 ./service.sh up
 ```
@@ -26,8 +29,7 @@ run the analyses (adjust the parameters according to the files)
 ```
 You can find the description of the options in QA Catalogue [documentation](https://pkiraly.github.io/qa-catalogue/usage.html).
 
-
-Once it is done, the generated interactive report is available in the following URL: http://localhost:90. (Note: you can change the default port with WEB_PORT variable when you launch the Docker container.)
+5. Once it is done, the generated interactive report is available in the following URL: http://localhost:90. (Note: you can change the default port with WEB_PORT variable when you launch the Docker container.)
 
 Shut down Docker containers
 ```bash
