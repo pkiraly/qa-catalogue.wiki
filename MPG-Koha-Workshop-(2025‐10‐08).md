@@ -33,6 +33,22 @@ Shut down Docker containers
 
 If you do not need it anymore, delete everything
 ```bash
-./service.sh clear-files
+./service.sh uninstall
 ```
+
+## service.sh
+
+Managing docker services and files for QA Catalogue
+
+usage:
+```bash
+./service.sh <command>
+```
+
+commands:
+- `up`|`u` - create and start docker containers
+- `down`|`d` - stop and remove docker containers
+- `start` - start docker containers
+- `stop` - stop docker containers
+- `uninstall` - remove docker images and all the files in the current directory
 
