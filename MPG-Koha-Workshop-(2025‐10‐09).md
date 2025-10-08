@@ -1,3 +1,5 @@
+This is a quick start guide for the participant of the Göttingen Koha event of the libraries belong to Max Planck Gesellschaft.
+
 create an empty directory
 ```bash
 mkdir -p ~/temp/qa-catalogue-test
