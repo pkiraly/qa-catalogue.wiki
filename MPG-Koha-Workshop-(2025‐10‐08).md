@@ -36,7 +36,11 @@ If you do not need it anymore, delete everything
 ./service.sh uninstall
 ```
 
-## Docker variables
+## Customization
+
+### Docker variables
+
+Before launching Docker with `./service.sh up` you can customize the containers with the following variables. In order to do that you should edit the `qa-catalogue.env` file.
 
 | variable | description | default value |
 | --- | --- | --- |
