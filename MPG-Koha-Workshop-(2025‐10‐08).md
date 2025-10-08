@@ -60,6 +60,21 @@ Before launching Docker with `./service.sh up` you can customize the containers 
 | WEB_PORT | the port where the frontend can be accessed | 90 |
 | WEB_CONFIG | the directory where web config take place | ./web-config |
 
+### Customizing the web interface
+
+The `web-config/configuration.cnf` file contains settings for the web interface. You can find the documentation of the configuration [here](https://github.com/pkiraly/qa-catalogue-web#configuration)
+
+The content of the file after the installation looks like this:
+```
+id=qa-catalogue
+default-tab=completeness
+label=My custom Catalogue
+url=https://my-catalogue.org
+linkTemplate=https://my-catalogue.org/catalogue/{id}
+language=en
+```
+
+
 ## service.sh
 
 Managing docker services and files for QA Catalogue
