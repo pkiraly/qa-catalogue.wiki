@@ -36,6 +36,26 @@ If you do not need it anymore, delete everything
 ./service.sh uninstall
 ```
 
+## Docker variables
+
+| variable | description | default value |
+| --- | --- | --- |
+| SOLR_PORT | the Solr port | 8983 |
+| SOLR_DATA | the local directory on the host where Solr data wil be stored | ./solr-data |
+| SOLR_ENTRY | the directory where the Solr initialisation scripts take place | ./docker/solr-entrypoint |
+| SOLR_CONTAINER | the name of Solr Docker container | qa-catalogue-solr |
+| SOLR_PROTOCOL | the Solr internet protocol | http |
+| SOLR_DOMAIN | the Solr server's domain name | solr |
+| CLI_IMAGE | the backend Docker image | ghcr.io/pkiraly/qa-catalogue-slim:main |
+| CLI_CONTAINER | the name of backend Docker container | qa-catalogue |
+| INPUT | the input directory where bibliographical records take place | ./input |
+| OUTPUT | the output directory of the process | ./output |
+| LOGS | the directory where logs will take place | ./logs |
+| WEB_IMAGE | the frontend Docker image | ghcr.io/pkiraly/qa-catalogue-web:main |
+| WEB_CONTAINER | the name of frontend Docker container | qa-catalogue-web |
+| WEB_PORT | the port where the frontend can be accessed | 90 |
+| WEB_CONFIG | the directory where web config take place | ./web-config |
+
 ## service.sh
 
 Managing docker services and files for QA Catalogue
