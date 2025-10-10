@@ -31,7 +31,19 @@ You can find the description of the options in QA Catalogue [documentation](http
 
 5. Once it is done, the generated interactive report is available in the following URL: http://localhost:90. (Note: you can change the default port with WEB_PORT variable when you launch the Docker container.)
 
-Shut down Docker containers
+6. Clean up things.
+
+To stop Docker containers:
+```bash
+./service.sh stop
+```
+
+To (re)start Docker containers again:
+```bash
+./service.sh start
+```
+
+Stop and remove Docker containers:
 ```bash
 ./service.sh down
 ```
