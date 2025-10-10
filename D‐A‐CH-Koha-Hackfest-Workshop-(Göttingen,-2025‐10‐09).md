@@ -1,4 +1,4 @@
-This is a quick start guide for the participant of the Göttingen Koha event of the libraries belong to Max Planck Gesellschaft.
+This is a quick start guide for the participant of the D-A-CH Koha Hackfest in Göttingen.
 
 To start QA Catalogue in your machine with Docker containers, please follow the steps.
 
