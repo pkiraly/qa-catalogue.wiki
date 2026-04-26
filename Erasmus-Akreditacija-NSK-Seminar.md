@@ -15,7 +15,9 @@ curl -fsSL https://raw.githubusercontent.com/pkiraly/qa-catalogue/main/scripts/i
 
 3. copy bibliographic files to the input directory
 ```bash
-cp /path/to/koha.xml input
+cd input/
+wget http://pkiraly.github.io/assets/bib.xml.gz
+cd ..
 ```
 In this example I used a MARCXML file, but you can use any supported formats (see the `--format` parameter in [documentation](https://pkiraly.github.io/qa-catalogue/usage.html)).
 
