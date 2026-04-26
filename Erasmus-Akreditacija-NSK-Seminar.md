@@ -50,6 +50,27 @@ cd ~/temp/qa-catalogue-test
 curl -fsSL https://raw.githubusercontent.com/pkiraly/qa-catalogue/main/scripts/install/install.sh | sh
 ```
 
+It will print the following text:
+
+> The stage is yours! Typical next steps follow as
+>   1) copy bibliographical records to `input` directory, optionally adjust `qa-catalogue.env`, and `web-config/configuration.cnf`
+>   2) start services with `./service.sh up`
+>   3) run analyses with `docker/qa-catalogue ...`
+>   4) check it at http://localhost:90
+> 
+>   if you do not need it anymore
+>
+>   5) shut services down with `./service.sh down`
+>   6) remove all files with `./service.sh clear-files`
+> 
+> more info:
+>   - https://pkiraly.github.io/qa-catalogue (documentation)
+>   - https://github.com/pkiraly/qa-catalogue (back-end code)
+>   - https://github.com/pkiraly/qa-catalogue-web (front-end code)
+> 
+> Happy analyses!
+
+
 3. copy bibliographic files to the input directory
 ```bash
 cd input/
