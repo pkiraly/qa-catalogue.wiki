@@ -88,12 +88,11 @@ The content of the file after the installation looks like this:
 ```
 id=qa-catalogue
 default-tab=completeness
-label=My custom Catalogue
-url=https://my-catalogue.org
-linkTemplate=https://my-catalogue.org/catalogue/{id}
+label=National and University Library in Zagreb / Nacionalna i sveučilišna knjižnica u Zagrebu
+url=https://www.nsk.hr/
+linkTemplate=https://katalog.nsk.hr/permalink/385BUKINET_ZANSK/ksmp77/alma{id}
 language=en
 ```
-
 
 ## service.sh
 
