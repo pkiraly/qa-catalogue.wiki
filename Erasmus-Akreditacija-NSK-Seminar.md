@@ -1,5 +1,31 @@
 This is a quick start guide for the participant of the Erasmus Akreditacija NSK Seminar (National and University Library in Zagreb, 2026-04-27)
 
+## Setup a virtual Linux inside Windows (optional)
+
+1. Open command line or PowerShell and enter:
+
+```
+wsl --install -d Ubuntu
+wsl --set-default-version 2
+wsl --set-default ubuntu
+```
+
+2. (optional) in Docker Desktop go to Settings > Resources > WSL Integration and enable integration with Ubuntu, then restart Docker Desktop.
+
+3. in Windows search enter `Ubuntu` and click on the Ubuntu icon, or in command line/PowerShell enter
+
+```
+ubuntu
+```
+When you enter this virtual Ubuntu the first time, you should give a user name (which might be the same or different as your Windows user name), and a password.
+
+You can find more details and troubleshooting in the following documentation pages:
+* [WSL Installation](https://learn.microsoft.com/en-us/windows/wsl/install)
+* [Get started with Docker remote containers on WSL 2](https://docs.microsoft.com/en-us/windows/wsl/tutorials/wsl-containers)
+* [Docker Desktop WSL 2 backend](https://docs.docker.com/desktop/windows/wsl/)
+* [Install and run Docker natively on Windows 10 Home](https://www.padok.fr/en/blog/docker-windows-10)
+
+
 To start QA Catalogue in your machine with Docker containers, please follow the steps.
 
 1. create an empty directory
