@@ -123,7 +123,7 @@ Before launching Docker with `./service.sh up` you can customize the containers 
 
 The `web-config/configuration.cnf` file contains settings for the web interface. You can find the documentation of the configuration [here](https://github.com/pkiraly/qa-catalogue-web#configuration). Feel free to adjust according to your catalogue.
 
-The content of the file after the installation looks like this:
+Change the content of the file's `label`, `url` and `linkTemplate`, so the configuration looks like this:
 ```
 id=qa-catalogue
 default-tab=completeness
@@ -132,6 +132,8 @@ url=https://www.nsk.hr/
 linkTemplate=https://katalog.nsk.hr/permalink/385BUKINET_ZANSK/ksmp77/alma{id}
 language=en
 ```
+
+Then refresh the page in the browser.
 
 ## service.sh
 
