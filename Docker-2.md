@@ -1,0 +1,111 @@
+This is a quick start guide for the participant of the Erasmus Akreditacija NSK Seminar (National and University Library in Zagreb, 2026-04-27)
+
+To start QA Catalogue in your machine with Docker containers, please follow the steps.
+
+1. create an empty directory
+```bash
+mkdir -p ~/temp/qa-catalogue-test
+cd ~/temp/qa-catalogue-test
+```
+
+2. install the necessary files
+```bash
+curl -fsSL https://raw.githubusercontent.com/pkiraly/qa-catalogue/main/scripts/install/install.sh | sh
+```
+
+3. copy bibliographic files to the input directory
+```bash
+cp /path/to/koha.xml input
+```
+In this example I used a MARCXML file, but you can use any supported formats (see the `--format` parameter in [documentation](https://pkiraly.github.io/qa-catalogue/usage.html)).
+
+4. download Docker images and launch containers
+```bash
+./service.sh up
+```
+run the analyses (adjust the parameters according to the files)
+```bash
+./docker/qa-catalogue --params "--marcxml" --mask "koha.xml" all
+```
+You can find the description of the options in QA Catalogue [documentation](https://pkiraly.github.io/qa-catalogue/usage.html).
+
+5. Once it is done, the generated interactive report is available in the following URL: http://localhost:90. (Note: you can change the default port with WEB_PORT variable when you launch the Docker container.)
+
+6. Clean up things.
+
+To stop Docker containers:
+```bash
+./service.sh stop
+```
+
+To (re)start Docker containers again:
+```bash
+./service.sh start
+```
+
+Stop and remove Docker containers:
+```bash
+./service.sh down
+```
+(you can launch them again with the `up` command)
+
+If you do not need it anymore, delete everything
+```bash
+./service.sh uninstall
+```
+
+## Customization
+
+### Docker variables
+
+Before launching Docker with `./service.sh up` you can customize the containers with the following variables. In order to do that you should edit the `qa-catalogue.env` file.
+
+| variable | description | default value |
+| --- | --- | --- |
+| SOLR_PORT | the Solr port | 8983 |
+| SOLR_DATA | the local directory on the host where Solr data wil be stored | ./solr-data |
+| SOLR_ENTRY | the directory where the Solr initialisation scripts take place | ./docker/solr-entrypoint |
+| SOLR_CONTAINER | the name of Solr Docker container | qa-catalogue-solr |
+| SOLR_PROTOCOL | the Solr internet protocol | http |
+| SOLR_DOMAIN | the Solr server's domain name | solr |
+| CLI_IMAGE | the backend Docker image | ghcr.io/pkiraly/qa-catalogue-slim:main |
+| CLI_CONTAINER | the name of backend Docker container | qa-catalogue |
+| INPUT | the input directory where bibliographical records take place | ./input |
+| OUTPUT | the output directory of the process | ./output |
+| LOGS | the directory where logs will take place | ./logs |
+| WEB_IMAGE | the frontend Docker image | ghcr.io/pkiraly/qa-catalogue-web:main |
+| WEB_CONTAINER | the name of frontend Docker container | qa-catalogue-web |
+| WEB_PORT | the port where the frontend can be accessed | 90 |
+| WEB_CONFIG | the directory where web config take place | ./web-config |
+
+### Customizing the web interface
+
+The `web-config/configuration.cnf` file contains settings for the web interface. You can find the documentation of the configuration [here](https://github.com/pkiraly/qa-catalogue-web#configuration). Feel free to adjust according to your catalogue.
+
+The content of the file after the installation looks like this:
+```
+id=qa-catalogue
+default-tab=completeness
+label=My custom Catalogue
+url=https://my-catalogue.org
+linkTemplate=https://my-catalogue.org/catalogue/{id}
+language=en
+```
+
+
+## service.sh
+
+Managing docker services and files for QA Catalogue
+
+usage:
+```bash
+./service.sh <command>
+```
+
+commands:
+- `up`|`u` - create and start docker containers
+- `down`|`d` - stop and remove docker containers
+- `start` - start docker containers
+- `stop` - stop docker containers
+- `uninstall` - remove docker images and all the files in the current directory
+
