@@ -1,6 +1,6 @@
 This is a quick start guide for the participant of the Erasmus Akreditacija NSK Seminar (National and University Library in Zagreb, 2026-04-27)
 
-## Setup a virtual Linux inside Windows (optional)
+# Setup a virtual Linux inside Windows (optional)
 
 1. Open command line or PowerShell and enter:
 
@@ -35,6 +35,7 @@ You can find more details and troubleshooting in the following documentation pag
 * [Docker Desktop WSL 2 backend](https://docs.docker.com/desktop/windows/wsl/)
 * [Install and run Docker natively on Windows 10 Home](https://www.padok.fr/en/blog/docker-windows-10)
 
+# QA Catalogue
 
 To start QA Catalogue in your machine with Docker containers, please follow the steps.
 
