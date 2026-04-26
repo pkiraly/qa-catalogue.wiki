@@ -25,7 +25,9 @@ In this example I used a MARCXML file, but you can use any supported formats (se
 ```
 run the analyses (adjust the parameters according to the files)
 ```bash
-./docker/qa-catalogue --params "--marcxml" --mask "koha.xml" all
+./docker/qa-catalogue \
+  --params "--marcxml --solrForScoresUrl http://solr:8983/solr/scores" \
+  --mask "koha.xml" all
 ```
 You can find the description of the options in QA Catalogue [documentation](https://pkiraly.github.io/qa-catalogue/usage.html).
 
