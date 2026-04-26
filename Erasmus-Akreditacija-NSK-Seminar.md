@@ -10,14 +10,24 @@ wsl --set-default-version 2
 wsl --set-default ubuntu
 ```
 
-2. (optional) in Docker Desktop go to Settings > Resources > WSL Integration and enable integration with Ubuntu, then restart Docker Desktop.
+2. Download [Docker Desktop](https://docs.docker.com/desktop/features/wsl/#turn-on-docker-desktop-wsl-2) and follow the installation instructions.
 
-3. in Windows search enter `Ubuntu` and click on the Ubuntu icon, or in command line/PowerShell enter
+3. Once installed, start Docker Desktop from the Windows Start menu, then select the Docker icon from the hidden icons menu of your taskbar. Right-click the icon to display the Docker commands menu and select "Settings".
+
+4. Ensure that "Use the WSL 2 based engine" is checked in Settings > General. 
+
+5. in Docker Desktop go to Settings > Resources > WSL Integration and enable integration with Ubuntu, then restart Docker Desktop.
+
+6. in Windows search enter `Ubuntu` and click on the Ubuntu icon, or in command line/PowerShell enter
 
 ```
 ubuntu
 ```
 When you enter this virtual Ubuntu the first time, you should give a user name (which might be the same or different as your Windows user name), and a password.
+
+7. To confirm that Docker has been installed, open a WSL distribution (e.g. Ubuntu) and display the version and build number by entering: ```docker --version```
+
+8. Test that your installation works correctly by running a simple built-in Docker image using: ```docker run hello-world```
 
 You can find more details and troubleshooting in the following documentation pages:
 * [WSL Installation](https://learn.microsoft.com/en-us/windows/wsl/install)
